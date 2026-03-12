@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Paws Vet Clinic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            cream: '#FFF9F0',
+                            orange: '#F58220',
+                            orangeHover: '#d96c16',
+                            teal: '#000000',
+                            tealDark: '#23a398',
+                            dark: '#333333',
+                            gray: '#666666'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #FFF9F0; overflow-x: hidden; }
+        
+        /* Organic Blob Shape */
+        .blob-shape {
+            border-radius: 50% 50% 50% 50% / 60% 40% 60% 40%;
+        }
+        
+        /* Scroll Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Accordion transition */
+        .accordion-content {
+            transition: max-height 0.5s ease-in-out, opacity 0.5s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .accordion-content.open {
+            max-height: 200px;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="text-brand-gray font-sans antialiased">
+
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-brand-cream/90 backdrop-blur-md shadow-sm" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-paw text-brand-orange text-3xl"></i>
+                    <span class="font-heading font-bold text-2xl text-brand-dark">Magic Paws</span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8 font-semibold text-brand-dark">
+                    <a href="#home" class="hover:text-brand-orange transition duration-300">Homepage</a>
+                    <a href="#about" class="hover:text-brand-orange transition duration-300">About Us</a>
+                    <a href="#services" class="hover:text-brand-orange transition duration-300">Services</a>
+                    <a href="#contact" class="hover:text-brand-orange transition duration-300">Contact Us</a>
+                </div>
+
+                <div class="hidden md:flex items-center gap-3">
+                    <div class="bg-brand-orange/20 p-2 rounded-full">
+                        <i class="fa-solid fa-phone text-brand-orange"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-brand-gray font-bold">Contact us</p>
+                        <p class="text-brand-orange font-bold">+260 XXX XXX XXX</p>
+                    </div>
+                </div>
+
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-brand-dark hover:text-brand-orange focus:outline-none text-2xl">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-center">
+                <a href="#home" class="block px-3 py-2 text-brand-dark font-bold hover:text-brand-orange">Homepage</a>
+                <a href="#about" class="block px-3 py-2 text-brand-dark font-bold hover:text-brand-orange">About Us</a>
+                <a href="#services" class="block px-3 py-2 text-brand-dark font-bold hover:text-brand-orange">Services</a>
+                <a href="#contact" class="block px-3 py-2 text-brand-dark font-bold hover:text-brand-orange">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col-reverse lg:flex-row items-center gap-12">
+                
+                <div class="w-full lg:w-1/2 relative reveal">
+                    <div class="absolute inset-0 bg-brand-orange blob-shape transform -rotate-6 scale-105 z-0 translate-x-4 translate-y-4"></div>
+                    <img src="https://images.unsplash.com/photo-1537151608804-ea2f1ea14a15?auto=format&fit=crop&q=80&w=800" 
+                         alt="Happy Dog" 
+                         class="relative z-10 w-full h-auto object-cover blob-shape border-4 border-brand-teal shadow-xl aspect-square">
+                    
+                    <div class="absolute top-10 left-0 z-20 bg-brand-orange text-white p-4 rounded-full shadow-lg cursor-pointer hover:scale-110 transition duration-300">
+                        <i class="fa-solid fa-play ml-1"></i>
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-1/2 reveal delay-100">
+                    <p class="text-brand-teal font-bold mb-2 tracking-wide uppercase text-sm">Magic Paws Vet Clinic</p>
+                    <h1 class="text-5xl lg:text-6xl font-heading font-extrabold text-brand-dark leading-tight mb-6">
+                        Caring for Your <span class="text-brand-orange">Pets</span><br>Like Family
+                    </h1>
+                    <p class="text-lg text-brand-gray mb-8">
+                        At Magic Paws Vet Clinic, we provide compassionate, professional, and modern veterinary care for pets of all sizes. Your pet’s health and happiness are our top priorities.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#contact" class="bg-brand-orange hover:bg-brand-orangeHover text-white font-bold py-3 px-8 rounded-full transition duration-300 shadow-lg shadow-orange-500/30">
+                            Book an Appointment <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </a>
+                        <a href="#contact" class="bg-white border-2 border-brand-orange text-brand-orange hover:bg-brand-orange hover:text-white font-bold py-3 px-8 rounded-full transition duration-300 shadow-md">
+                            Emergency Care
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="relative z-20 -mt-10 lg:-mt-20 px-4 reveal">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-8 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] text-center hover:-translate-y-2 transition duration-500">
+                    <div class="w-16 h-16 mx-auto bg-brand-teal rounded-full flex items-center justify-center text-white text-2xl mb-4">
+                        <i class="fa-solid fa-user-doctor"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-brand-dark text-xl mb-2">Certified Professionals</h3>
+                    <p class="text-sm text-brand-gray">Experienced and caring veterinary professionals dedicated to your pet.</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] text-center hover:-translate-y-2 transition duration-500">
+                    <div class="w-16 h-16 mx-auto bg-brand-orange rounded-full flex items-center justify-center text-white text-2xl mb-4">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-brand-dark text-xl mb-2">Modern Care</h3>
+                    <p class="text-sm text-brand-gray">Modern diagnostic and treatment equipment for accurate results.</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] text-center hover:-translate-y-2 transition duration-500">
+                    <div class="w-16 h-16 mx-auto bg-[#ff6b6b] rounded-full flex items-center justify-center text-white text-2xl mb-4">
+                        <i class="fa-solid fa-house-medical"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-brand-dark text-xl mb-2">Stress-Free</h3>
+                    <p class="text-sm text-brand-gray">A friendly and stress-free environment for pets and owners.</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] text-center hover:-translate-y-2 transition duration-500">
+                    <div class="w-16 h-16 mx-auto bg-[#feca57] rounded-full flex items-center justify-center text-white text-2xl mb-4">
+                        <i class="fa-solid fa-hand-holding-dollar"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-brand-dark text-xl mb-2">Affordable</h3>
+                    <p class="text-sm text-brand-gray">Affordable and transparent veterinary care tailored to you.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 bg-brand-cream relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                
+                <div class="w-full lg:w-1/2 reveal">
+                    <p class="text-brand-teal font-bold mb-2">Welcome to Magic Paws Vet Clinic</p>
+                    <h2 class="text-4xl lg:text-5xl font-heading font-extrabold text-brand-dark mb-6">
+                        Your Trusted Partner in Pet Wellness
+                    </h2>
+                    <p class="text-brand-gray mb-8">
+                        Magic Paws Vet Clinic is dedicated to improving the lives of pets through high-quality veterinary medicine, preventive care, and compassionate service. We understand that pets are more than animals—they are members of the family.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="border-b border-gray-200 pb-2">
+                            <button class="w-full flex justify-between items-center py-2 text-left font-bold text-brand-dark focus:outline-none accordion-btn">
+                                <span>Passionate Pet Care Professionals</span>
+                                <i class="fa-solid fa-chevron-down text-brand-orange transition-transform duration-300"></i>
+                            </button>
+                            <div class="accordion-content text-sm text-brand-gray mt-2">
+                                Our clinic combines modern veterinary technology with experienced professionals who genuinely care about animals.
+                            </div>
+                        </div>
+                        <div class="border-b border-gray-200 pb-2">
+                            <button class="w-full flex justify-between items-center py-2 text-left font-bold text-brand-dark focus:outline-none accordion-btn">
+                                <span>Tailored Treatment Plans</span>
+                                <i class="fa-solid fa-chevron-down text-brand-orange transition-transform duration-300"></i>
+                            </button>
+                            <div class="accordion-content text-sm text-brand-gray mt-2">
+                                Every pet is unique. Whether it’s a simple check-up, vaccination, or emergency, we personalize plans for every pet.
+                            </div>
+                        </div>
+                        <div class="border-b border-gray-200 pb-2">
+                            <button class="w-full flex justify-between items-center py-2 text-left font-bold text-brand-dark focus:outline-none accordion-btn">
+                                <span>Personalized Pet Experiences</span>
+                                <i class="fa-solid fa-chevron-down text-brand-orange transition-transform duration-300"></i>
+                            </button>
+                            <div class="accordion-content text-sm text-brand-gray mt-2">
+                                We proudly serve pet owners who want the very best healthcare for their beloved animals in a stress-free environment.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-1/2 relative reveal delay-200">
+                    <div class="relative w-full h-[500px] flex items-end justify-center">
+                        <div class="absolute w-80 h-80 bg-[#ff6b6b] rounded-full bottom-10 z-0 opacity-80"></div>
+                        
+                        <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&q=80&w=600" 
+                             alt="Dog" class="relative z-10 w-64 h-auto object-contain drop-shadow-2xl">
+                        
+                        <div class="absolute top-1/4 right-0 z-20 bg-white py-3 px-6 rounded-2xl shadow-xl flex flex-col items-center animate-bounce" style="animation-duration: 3s;">
+                            <span class="text-2xl font-bold text-brand-orange">10+ Yrs</span>
+                            <span class="text-xs text-brand-dark font-semibold">Experience Field</span>
+                        </div>
+                        
+                        <div class="absolute bottom-10 left-0 z-20 bg-white py-3 px-6 rounded-2xl shadow-xl flex flex-col items-center animate-bounce" style="animation-duration: 4s;">
+                            <span class="text-2xl font-bold text-brand-teal">24/7</span>
+                            <span class="text-xs text-brand-dark font-semibold">Trusted Partner</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-brand-teal py-0 overflow-hidden relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="w-full lg:w-1/2 pt-12 lg:pt-0 reveal">
+                    <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&q=80&w=800" 
+                         alt="Vet with Dog" class="w-full max-w-md mx-auto h-auto object-cover rounded-t-full shadow-2xl translate-y-8 border-8 border-white/20">
+                </div>
+                <div class="w-full lg:w-1/2 py-16 lg:py-24 lg:pl-16 text-white reveal delay-200">
+                    <p class="text-brand-orange font-bold mb-2">Book Now for Tailored Care</p>
+                    <h2 class="text-4xl lg:text-5xl font-heading font-extrabold mb-6">
+                        Book a Service Now & Start Pampering your Pet!
+                    </h2>
+                    <p class="text-white/90 mb-8 text-lg">
+                        Unexpected accidents and sudden illnesses can happen. Scheduling a visit is simple. Our friendly team is ready to assist you and your pet today.
+                    </p>
+                    <a href="#contact" class="inline-block bg-[#ff6b6b] hover:bg-white hover:text-[#ff6b6b] text-white font-bold py-3 px-8 rounded-full transition duration-300 shadow-lg">
+                        Book Now <i class="fa-solid fa-chevron-right ml-2 text-sm"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-24 bg-brand-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <p class="text-brand-orange font-bold mb-2">Pet Care Services</p>
+                <h2 class="text-4xl lg:text-5xl font-heading font-extrabold text-brand-dark">
+                    Our Specialized Treatments
+                </h2>
+                <p class="mt-4 text-brand-gray">Magic Paws Vet Clinic provides a full range of veterinary services designed to protect, treat, and improve your pet’s health.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-[2rem] shadow-lg hover:shadow-2xl hover:-translate-y-2 transition duration-500 reveal group">
+                    <div class="w-14 h-14 bg-brand-cream rounded-2xl flex items-center justify-center text-brand-teal text-2xl mb-6 group-hover:bg-brand-teal group-hover:text-white transition duration-300">
+                        <i class="fa-solid fa-stethoscope"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-brand-dark mb-3">Health Checkups</h3>
+                    <p class="text-sm text-brand-gray mb-4">Regular health examinations essential for detecting early signs of illness including physical exams, weight monitoring, and heart/lung evaluation.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-[2rem] shadow-lg hover:shadow-2xl hover:-translate-y-2 transition duration-500 reveal delay-100 group">
+                    <div class="w-14 h-14 bg-brand-cream rounded-2xl flex items-center justify-center text-brand-orange text-2xl mb-6 group-hover:bg-brand-orange group-hover:text-white transition duration-300">
+                        <i class="fa-solid fa-syringe"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-brand-dark mb-3">Pet Vaccinations</h3>
+                    <p class="text-sm text-brand-gray mb-4">Protect pets from dangerous diseases like Rabies, Parvovirus, and Feline leukemia with customized vaccination schedules.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-[2rem] shadow-lg hover:shadow-2xl hover:-translate-y-2 transition duration-500 reveal delay-200 group">
+                    <div class="w-14 h-14 bg-brand-cream rounded-2xl flex items-center justify-center text-[#ff6b6b] text-2xl mb-6 group-hover:bg-[#ff6b6b] group-hover:text-white transition duration-300">
+                        <i class="fa-solid fa-scissors"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-brand-dark mb-3">Pet Surgery</h3>
+                    <p class="text-sm text-brand-gray mb-4">Safe surgical services using modern techniques including spaying/neutering, tumor removal, and emergency surgery with careful monitoring.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-[2rem] shadow-lg hover:shadow-2xl hover:-translate-y-2 transition duration-500 reveal group">
+                    <div class="w-14 h-14 bg-brand-cream rounded-2xl flex items-center justify-center text-brand-teal text-2xl mb-6 group-hover:bg-brand-teal group-hover:text-white transition duration-300">
+                        <i class="fa-solid fa-tooth"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-brand-dark mb-3">Pet Dental Care</h3>
+                    <p class="text-sm text-brand-gray mb-4">Teeth cleaning, polishing, extractions, and gum disease treatment to prevent pain and serious health problems.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-[2rem] shadow-lg hover:shadow-2xl hover:-translate-y-2 transition duration-500 reveal delay-100 group">
+                    <div class="w-14 h-14 bg-brand-cream rounded-2xl flex items-center justify-center text-[#feca57] text-2xl mb-6 group-hover:bg-[#feca57] group-hover:text-white transition duration-300">
+                        <i class="fa-solid fa-truck-medical"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-brand-dark mb-3">Emergency Care</h3>
+                    <p class="text-sm text-brand-gray mb-4">Immediate response for trauma care, poison treatment, severe infections, and injuries. We are ready when you need us most.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-[2rem] shadow-lg hover:shadow-2xl hover:-translate-y-2 transition duration-500 reveal delay-200 group">
+                    <div class="w-14 h-14 bg-brand-cream rounded-2xl flex items-center justify-center text-brand-orange text-2xl mb-6 group-hover:bg-brand-orange group-hover:text-white transition duration-300">
+                        <i class="fa-solid fa-bath"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-brand-dark mb-3">Pet Grooming & More</h3>
+                    <p class="text-sm text-brand-gray mb-4">Bathing, nail trimming, coat brushing, parasite prevention, and expert nutrition/wellness advice to keep pets comfortable and healthy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <p class="text-brand-orange font-bold mb-2">Client Testimonials</p>
+                <h2 class="text-4xl font-heading font-extrabold text-brand-dark">Happy Pet Owners</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-brand-cream p-8 rounded-3xl relative reveal">
+                    <i class="fa-solid fa-quote-left text-4xl text-brand-orange/20 absolute top-6 left-6"></i>
+                    <p class="text-brand-gray italic relative z-10 mb-6">"Magic Paws Vet Clinic saved my dog during an emergency. The staff were incredibly caring and professional."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-brand-teal rounded-full flex items-center justify-center text-white font-bold">S</div>
+                        <div>
+                            <h4 class="font-bold text-brand-dark">Sarah M.</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-brand-cream p-8 rounded-3xl relative reveal delay-100">
+                    <i class="fa-solid fa-quote-left text-4xl text-brand-teal/20 absolute top-6 left-6"></i>
+                    <p class="text-brand-gray italic relative z-10 mb-6">"The best veterinary clinic I’ve ever visited. They truly treat pets like family. Highly recommended!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-brand-orange rounded-full flex items-center justify-center text-white font-bold">D</div>
+                        <div>
+                            <h4 class="font-bold text-brand-dark">David L.</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-brand-cream p-8 rounded-3xl relative reveal delay-200">
+                    <i class="fa-solid fa-quote-left text-4xl text-[#ff6b6b]/20 absolute top-6 left-6"></i>
+                    <p class="text-brand-gray italic relative z-10 mb-6">"My cat always receives excellent care here. Preventive care is the key, and they guide me perfectly."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-[#ff6b6b] rounded-full flex items-center justify-center text-white font-bold">L</div>
+                        <div>
+                            <h4 class="font-bold text-brand-dark">Linda K.</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-brand-dark pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16 text-white/80">
+                
+                <div class="reveal">
+                    <div class="flex items-center gap-2 mb-6">
+                        <i class="fa-solid fa-paw text-brand-orange text-3xl"></i>
+                        <span class="font-heading font-bold text-2xl text-white">Magic Paws</span>
+                    </div>
+                    <p class="mb-6">Dedicated to providing compassionate, professional veterinary care for pets and peace of mind for their owners.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-orange transition duration-300"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-orange transition duration-300"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-orange transition duration-300"><i class="fa-brands fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <div class="reveal delay-100">
+                    <h4 class="text-white font-bold text-xl mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="hover:text-brand-orange transition duration-300"><i class="fa-solid fa-chevron-right text-xs mr-2 text-brand-orange"></i> Home</a></li>
+                        <li><a href="#about" class="hover:text-brand-orange transition duration-300"><i class="fa-solid fa-chevron-right text-xs mr-2 text-brand-orange"></i> About Us</a></li>
+                        <li><a href="#services" class="hover:text-brand-orange transition duration-300"><i class="fa-solid fa-chevron-right text-xs mr-2 text-brand-orange"></i> Services</a></li>
+                        <li><a href="#contact" class="hover:text-brand-orange transition duration-300"><i class="fa-solid fa-chevron-right text-xs mr-2 text-brand-orange"></i> Appointment</a></li>
+                    </ul>
+                </div>
+
+                <div class="reveal delay-200">
+                    <h4 class="text-white font-bold text-xl mb-6">Pets We Care For</h4>
+                    <ul class="space-y-3">
+                        <li><i class="fa-solid fa-dog text-brand-teal mr-2"></i> Dogs</li>
+                        <li><i class="fa-solid fa-cat text-brand-teal mr-2"></i> Cats</li>
+                        <li><i class="fa-solid fa-rabbit text-brand-teal mr-2"></i> Rabbits</li>
+                        <li><i class="fa-solid fa-dove text-brand-teal mr-2"></i> Birds & Small Animals</li>
+                    </ul>
+                </div>
+
+                <div class="reveal delay-300">
+                    <h4 class="text-white font-bold text-xl mb-6">Contact Us</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-location-dot mt-1 mr-3 text-brand-orange"></i>
+                            <span>[Clinic Address], Zambia</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa-solid fa-phone mr-3 text-brand-orange"></i>
+                            <span>+260 XXX XXX XXX</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa-solid fa-envelope mr-3 text-brand-orange"></i>
+                            <span>info@magicpawsvetclinic.com</span>
+                        </li>
+                    </ul>
+                    <div class="mt-6 p-4 bg-white/5 rounded-xl border border-white/10 text-sm">
+                        <p class="font-bold text-white mb-2">Clinic Hours:</p>
+                        <p>Mon – Fri: 8:00 AM – 6:00 PM</p>
+                        <p>Saturday: 9:00 AM – 4:00 PM</p>
+                        <p class="text-[#ff6b6b] mt-1 font-bold">Sunday: Emergency Only</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 text-center text-sm reveal">
+                <p>&copy; 2026 Magic Paws Vet Clinic – All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Mobile Menu Toggle ---
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close menu on link click
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // --- Navbar Scroll Effect ---
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-md');
+                nav.classList.replace('bg-brand-cream/90', 'bg-white/95');
+            } else {
+                nav.classList.remove('shadow-md');
+                nav.classList.replace('bg-white/95', 'bg-brand-cream/90');
+            }
+        });
+
+        // --- Accordion Logic ---
+        const accordions = document.querySelectorAll('.accordion-btn');
+        accordions.forEach(acc => {
+            acc.addEventListener('click', function() {
+                // Toggle current icon
+                const icon = this.querySelector('i');
+                icon.classList.toggle('rotate-180');
+                
+                // Toggle current content
+                const content = this.nextElementSibling;
+                content.classList.toggle('open');
+                
+                // Optional: Close others (uncomment to behave like standard accordion)
+                /*
+                accordions.forEach(other => {
+                    if (other !== this) {
+                        other.querySelector('i').classList.remove('rotate-180');
+                        other.nextElementSibling.classList.remove('open');
+                    }
+                });
+                */
+            });
+        });
+
+        // --- Scroll Reveal Animations ---
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOptions = {
+            threshold: 0.15, // Trigger when 15% of element is visible
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                } else {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Only animate once
+                }
+            });
+        }, revealOptions);
+
+        revealElements.forEach(el => {
+            revealOnScroll.observe(el);
+        });
+    </script>
+</body>
+</html>
